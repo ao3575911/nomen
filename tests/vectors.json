@@ -1,0 +1,40 @@
+{
+  "generator": "Python hashlib/zlib/struct/base64 + OpenSSL Ed25519",
+  "test_signing_seed_hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+  "test_public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "vectors": [
+    {
+      "label": "binary-empty",
+      "content_hex": "",
+      "payload_hex": "",
+      "human": "empty",
+      "extension": "",
+      "format": 0,
+      "signed": false,
+      "envelope_hex": "0100010000000000e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b8557d22f2d9",
+      "filename": "empty--nm1--AQABAAAAAADjsMRCmPwcFJr79MiZb7kkJ65B5GSbk0yklZkbeFK4VX0i8tk"
+    },
+    {
+      "label": "binary",
+      "content_hex": "61626300ff",
+      "payload_hex": "000102030405060708090a0b0c0d0e0f",
+      "human": "sample",
+      "extension": "bin",
+      "format": 0,
+      "signed": false,
+      "envelope_hex": "010001000000001077cb6bea091ff250af304a09024b0c526be6a21014a91ab56e788c63a69e811f000102030405060708090a0b0c0d0e0f5a93f378",
+      "filename": "sample--nm1--AQABAAAAABB3y2vqCR_yUK8wSgkCSwxSa-aiEBSpGrVueIxjpp6BHwABAgMEBQYHCAkKCwwNDg9ak_N4.bin"
+    },
+    {
+      "label": "json-signed",
+      "content_hex": "4e6f6d656e207465737420646f63756d656e740a",
+      "payload_hex": "7b226a6f62223a377d",
+      "human": "report",
+      "extension": "txt",
+      "format": 1,
+      "signed": true,
+      "envelope_hex": "01000101000100098cf685a19115aef4fd4d9c8bc301122170250f4579f508df532820a413cc82bd7b226a6f62223a377d1858dbd01f013dccf84913e8d1f9e18a6bae5a7adc8815e856d11e59a4c1e403a3b9fece398b21464b666b9000b53aa68d54280301dd83582a66227c4cde970d0a081284",
+      "filename": "report--nm1--AQABAQABAAmM9oWhkRWu9P1NnIvDARIhcCUPRXn1CN9TKCCkE8yCvXsiam9iIjo3fRhY29AfAT3M-EkT6NH54Yprrlp63IgV6FbRHlmkweQDo7n-zjmLIUZLZmuQALU6po1UKAMB3YNYKmYifEzelw0KCBKE.txt"
+    }
+  ]
+}

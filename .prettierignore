@@ -1,0 +1,13 @@
+target/
+tui/target/
+tui/Cargo.lock
+dist/
+work/
+node_modules/
+.git/
+.agents/
+.codex/
+.aws/
+Cargo.lock
+tests/vectors.json
+tests/vectors-v2.json

@@ -1,0 +1,40 @@
+[package]
+name = "nomen"
+version = "0.3.0"
+include = [
+    "/src/**", "/tests/*.rs", "/tests/vectors*.json", "/docs/*.md",
+    "/scripts/*.py", "/requirements-dev.txt", "/README.md", "/CHANGELOG.md", "/LICENSE",
+    "/Cargo.lock",
+]
+edition = "2024"
+description = "Self-describing, content-bound filename envelopes"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1.0"
+base64 = "0.22"
+clap = { version = "4.6", features = ["derive"] }
+crc32fast = "1.5"
+ed25519-dalek = "3.0"
+getrandom = "0.4"
+hpke = { version = "0.15.3", default-features = false, features = ["alloc", "x25519", "chacha"] }
+rand_chacha = "0.10"
+rand_core = "0.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+zeroize = "1.8"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", features = ["fs", "process"] }
+
+[dev-dependencies]
+tempfile = "3.27"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[lints.rust]
+unsafe_code = "forbid"

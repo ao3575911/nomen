@@ -1,0 +1,46 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install validated Rust toolchain
+        run:
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt
+          --component clippy
+      - name: Check formatting
+        run: |
+          cargo +1.99.1 fmt --all --check
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run format:check
+      - name: Test protocol and CLI
+        run: cargo +1.99.1 test --locked
+      - name: Lint all targets
+        run: cargo +1.99.1 clippy --locked --all-targets -- -D warnings
+      - name: Check independent conformance vectors
+        run: |
+          python3 -m venv "$RUNNER_TEMP/vectors"
+          "$RUNNER_TEMP/vectors/bin/pip" install -r requirements-dev.txt
+          python3 scripts/generate_vectors.py --check
+          "$RUNNER_TEMP/vectors/bin/python" scripts/generate_v2_vectors.py --check
+      - name: Build release CLI
+        run: cargo +1.99.1 build --release --locked
+      - name: Simulate release handoffs
+        run: python3 scripts/smoke.py target/release/nomen
+      - name: Verify source package
+        run: cargo +1.99.1 package --locked
